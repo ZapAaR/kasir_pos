@@ -96,3 +96,36 @@ document.addEventListener('click', (event) => {
         event.target.close();
     }
 });
+
+const passwordToggle = document.querySelector('[data-toggle-password]');
+const passwordInput = document.querySelector('#password');
+
+if (passwordToggle && passwordInput) {
+    const eyeIcon = document.querySelector('#eyeIcon');
+    const eyeOffIcon = document.querySelector('#eyeOffIcon');
+
+    passwordToggle.addEventListener('click', () => {
+        const showPassword = passwordInput.type === 'password';
+
+        passwordInput.type = showPassword ? 'text' : 'password';
+        passwordToggle.setAttribute('aria-label', showPassword ? 'Sembunyikan password' : 'Tampilkan password');
+        eyeIcon?.classList.toggle('hidden', !showPassword);
+        eyeOffIcon?.classList.toggle('hidden', showPassword);
+    });
+}
+
+const loginForm = document.querySelector('[data-login-form]');
+
+if (loginForm) {
+    loginForm.addEventListener('submit', () => {
+        const submitButton = loginForm.querySelector('[data-login-submit]');
+        if (!submitButton) {
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.querySelector('[data-login-submit-text]').textContent = 'Memproses...';
+        submitButton.querySelector('#btnArrow').classList.add('hidden');
+        submitButton.querySelector('#btnSpinner').classList.remove('hidden');
+    });
+}

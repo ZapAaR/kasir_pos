@@ -442,7 +442,7 @@ disesuaikan saat desain database.
   settings             Pengaturan toko dan aset QRIS
   offline_sync_logs    Hasil dan status sinkronisasi offline
 
-Relasi konseptual: - Role memiliki banyak user. - Kategori memiliki
+Relasi konseptual: - Kategori memiliki
 banyak produk. - User memproses banyak penjualan. - Penjualan memiliki
 banyak detail penjualan. - Produk dapat muncul di banyak detail
 penjualan. - Penjualan memiliki catatan pembayaran. - Produk memiliki

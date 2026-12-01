@@ -229,7 +229,8 @@
                 <p class="truncate text-sm text-ivory/70">{{ auth()->user()->role ?? 'Pemilik toko' }}</p>
             </div>
         </div>
-        <form method="POST" action="{{ url('/logout') }}" data-submit-lock>
+        <form method="POST" action="{{ route('logout') }}" data-submit-lock 
+            onsubmit="this.querySelector('button').disabled = true">
             @csrf
             <button type="submit" data-loading-text="Keluar…"
                 class="flex min-h-12 w-full items-center gap-3 border-2 border-ivory/40 px-3 font-bold transition-colors hover:bg-ivory hover:text-burgundy-deep disabled:opacity-60">

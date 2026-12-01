@@ -7,13 +7,17 @@
 
 @theme {
     --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+    --color-cream: #FDF6EC;
     --color-ivory: #F5F0E6;
+    --color-mint: #E8F5E9;
     --color-burgundy: #722F3E;
     --color-burgundy-deep: #461C2A;
     --color-deep-burgundy: #461C2A;
     --color-terracotta: #C66A4A;
+    --color-terracotta-dark: #A8533A;
     --color-mustard: #D8A83E;
     --color-charcoal: #292524;
+    --color-warm-bg: #F4EFE6;
 }
 
 :root {
@@ -33,6 +37,36 @@
 
 body {
     font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.float-1 {
+    animation: login-float 6s ease-in-out infinite;
+}
+
+.float-2 {
+    animation: login-float 7s ease-in-out infinite 1s;
+}
+
+.float-3 {
+    animation: login-float 8s ease-in-out infinite 2s;
+}
+
+.steam {
+    animation: login-steam 2s ease-in-out infinite;
+}
+
+.btn-press:active {
+    transform: scale(0.98);
+}
+
+@keyframes login-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes login-steam {
+    0%, 100% { opacity: 0.4; transform: translateY(0); }
+    50% { opacity: 0.8; transform: translateY(-4px); }
 }
 
 .nav-group-btn[aria-expanded='false'] + ul {

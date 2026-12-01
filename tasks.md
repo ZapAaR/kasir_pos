@@ -42,16 +42,16 @@ stabil.
 
 ## PHASE 2 --- Authentication & Authorization
 
--   [ ] Menambahkan role admin dan kasir.
--   [ ] Membuat seeder role.
--   [ ] Membuat seeder akun admin awal.
--   [ ] Membuat proses login dan logout.
--   [ ] Memastikan akun nonaktif tidak dapat login.
--   [ ] Membuat middleware pembatasan role.
--   [ ] Mengelompokkan route berdasarkan hak akses.
--   [ ] Membatasi menu berdasarkan role.
--   [ ] Menguji akses URL langsung oleh kasir.
--   [ ] Menguji validasi login dan penanganan error.
+-   [x] Menambahkan role admin dan kasir.
+-   [x] Membuat seeder User.
+-   [x] Membuat seeder akun admin awal.
+-   [x] Membuat proses login dan logout.
+-   [x] Memastikan akun nonaktif tidak dapat login.
+-   [x] Membuat middleware pembatasan role.
+-   [x] Mengelompokkan route berdasarkan hak akses.
+-   [x] Membatasi menu berdasarkan role.
+-   [x] Menguji akses URL langsung oleh kasir.
+-   [x] Menguji validasi login dan penanganan error.
 
 ## PHASE 3 --- Dashboard
 
