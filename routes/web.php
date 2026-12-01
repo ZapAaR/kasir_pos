@@ -17,4 +17,10 @@ Route::middleware('auth', 'role:admin,kasir')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
 
+Route::middleware('auth', 'role:admin')->group(function () {
 
+});
+
+Route::middleware('auth', 'role:kasir')->group(function () {
+
+});
