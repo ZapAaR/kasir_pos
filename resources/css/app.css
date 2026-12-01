@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+    --color-ivory: #F5F0E6;
+    --color-burgundy: #722F3E;
+    --color-burgundy-deep: #461C2A;
+    --color-deep-burgundy: #461C2A;
+    --color-terracotta: #C66A4A;
+    --color-mustard: #D8A83E;
+    --color-charcoal: #292524;
+}
+
+:root {
+    --header-h: 4rem;
+    --sidebar-w: 16rem;
+}
+
+@media (min-width: 1024px) {
+    [data-nav-shell][data-desktop-nav='closed'] #sidebar {
+        translate: -100% 0;
+    }
+
+    [data-nav-shell][data-desktop-nav='closed'] main {
+        margin-left: 0;
+    }
+}
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.nav-group-btn[aria-expanded='false'] + ul {
+    display: none;
+}
+
+.nav-group-btn[aria-expanded='false'] .nav-chevron {
+    transform: rotate(-90deg);
+}
+
+.nav-chevron {
+    transition: transform 150ms ease;
+}
+
+.stat-card {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(70 28 42 / 12%);
+}
+
+@layer components {
+    .nav-link {
+        @apply flex min-h-11 items-center gap-3 px-3 py-2 font-semibold transition-colors hover:bg-white/10;
+    }
+
+    .nav-group-btn {
+        @apply flex min-h-11 w-full items-center justify-between px-3 py-2 text-left font-bold uppercase tracking-wide text-ivory/70 transition-colors hover:bg-white/10 hover:text-ivory;
+    }
+
+    .nav-link[aria-current='page'] {
+        @apply bg-mustard text-charcoal;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 px-4 font-bold transition-colors;
+    }
+
+    .btn-accent {
+        @apply bg-mustard text-charcoal hover:bg-ivory;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C66A4A;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
