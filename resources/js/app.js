@@ -97,6 +97,69 @@ document.addEventListener('click', (event) => {
     }
 });
 
+const categoryPage = document.querySelector('[data-category-page]');
+
+if (categoryPage) {
+    const editDialog = document.querySelector('#category-edit-modal');
+    const editForm = document.querySelector('[data-category-edit-form]');
+    const detailDialog = document.querySelector('#category-detail-modal');
+    const deleteDialog = document.querySelector('#category-delete-modal');
+    const deleteForm = document.querySelector('[data-category-delete-form]');
+
+    document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const editButton = event.target.closest('[data-category-edit]');
+        if (editButton && editDialog instanceof HTMLDialogElement && editForm) {
+            editForm.action = editButton.dataset.categoryUrl;
+            editForm.elements.namedItem('category_id').value = editButton.dataset.categoryId;
+
+            if (categoryPage.dataset.formContext !== 'edit') {
+                document.querySelector('#edit-name').value = editButton.dataset.categoryName;
+                document.querySelector('#edit-description').value = editButton.dataset.categoryDescription;
+                document.querySelector('#edit-status').value = editButton.dataset.categoryActive;
+            }
+
+            editDialog.showModal();
+            return;
+        }
+
+        const detailButton = event.target.closest('[data-category-show]');
+        if (detailButton && detailDialog instanceof HTMLDialogElement) {
+            document.querySelector('[data-category-detail-name]').textContent = detailButton.dataset.categoryName;
+            document.querySelector('[data-category-detail-description]').textContent = detailButton.dataset.categoryDescription || 'Tanpa deskripsi';
+            document.querySelector('[data-category-detail-status]').textContent = detailButton.dataset.categoryStatus;
+            document.querySelector('[data-category-detail-created]').textContent = detailButton.dataset.categoryCreated;
+            detailDialog.showModal();
+            return;
+        }
+
+        const deleteButton = event.target.closest('[data-category-delete]');
+        if (deleteButton && deleteDialog instanceof HTMLDialogElement && deleteForm) {
+            deleteForm.action = deleteButton.dataset.categoryUrl;
+            document.querySelector('[data-category-delete-name]').textContent = deleteButton.dataset.categoryName;
+            deleteDialog.showModal();
+        }
+    });
+
+    if (categoryPage.dataset.formContext === 'create') {
+        document.querySelector('#category-create-modal')?.showModal();
+    }
+
+    if (categoryPage.dataset.formContext === 'edit') {
+        const categoryId = categoryPage.dataset.categoryId;
+        const editButton = Array.from(document.querySelectorAll('[data-category-edit]'))
+            .find((button) => button.dataset.categoryId === categoryId);
+
+        if (editButton && editDialog instanceof HTMLDialogElement && editForm) {
+            editForm.action = editButton.dataset.categoryUrl;
+            editDialog.showModal();
+        }
+    }
+}
+
 const passwordToggle = document.querySelector('[data-toggle-password]');
 const passwordInput = document.querySelector('#password');
 

@@ -114,8 +114,8 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/kategori') }}" class="nav-link"
-                        {{ request()->is('kategori*') ? 'aria-current=page' : '' }}>
+                    <a href="{{ route('category.index') }}" class="nav-link"
+                        {{ request()->is('category*') ? 'aria-current=page' : '' }}>
                         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="square" aria-hidden="true">
                             <path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01" />

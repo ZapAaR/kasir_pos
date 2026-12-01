@@ -69,20 +69,20 @@ stabil.
 
 ## PHASE 4 --- Category Management
 
--   [ ] Membuat migration categories.
--   [ ] Menentukan field kategori.
--   [ ] Membuat model Category.
--   [ ] Membuat relasi Category dengan Product.
--   [ ] Membuat CategoryController.
--   [ ] Membuat CategoryService bila proses bisnis memerlukannya.
--   [ ] Membuat halaman index kategori.
--   [ ] Membuat modal tambah kategori.
--   [ ] Membuat modal edit kategori.
--   [ ] Membuat validasi kategori.
--   [ ] Menambahkan status aktif/nonaktif.
--   [ ] Mencegah penghapusan kategori yang masih digunakan produk.
--   [ ] Membuat seeder kategori awal.
--   [ ] Menguji CRUD dan validasi kategori.
+-   [x] Membuat migration categories.
+-   [x] Menentukan field kategori.
+-   [x] Membuat model Category.
+-   [x] Membuat relasi Category dengan Product.
+-   [x] Membuat CategoryController.
+-   [x] Membuat CategoryService bila proses bisnis memerlukannya.
+-   [x] Membuat halaman index kategori.
+-   [x] Membuat modal tambah kategori.
+-   [x] Membuat modal edit kategori.
+-   [x] Membuat validasi kategori.
+-   [x] Menambahkan status aktif/nonaktif.
+-   [x] Mencegah penghapusan kategori yang masih digunakan produk.
+-   [x] Membuat seeder kategori awal.
+-   [x] Menguji CRUD dan validasi kategori.
 
 ## PHASE 5 --- Product Management
 
