@@ -160,6 +160,93 @@ if (categoryPage) {
     }
 }
 
+const productPage = document.querySelector('[data-product-page]');
+
+if (productPage) {
+    const editDialog = document.querySelector('#product-edit-modal');
+    const editForm = document.querySelector('[data-product-edit-form]');
+    const detailDialog = document.querySelector('#product-detail-modal');
+    const deleteDialog = document.querySelector('#product-delete-modal');
+    const deleteForm = document.querySelector('[data-product-delete-form]');
+
+    function populateProductEdit(button) {
+        editForm.action = button.dataset.productUrl;
+        editForm.elements.namedItem('product_id').value = button.dataset.productId;
+        document.querySelector('#edit-name').value = button.dataset.productName;
+        document.querySelector('#edit-category').value = button.dataset.productCategoryId;
+        document.querySelector('#edit-description').value = button.dataset.productDescription || '';
+        document.querySelector('#edit-cost').value = button.dataset.productCost || '';
+        document.querySelector('#edit-selling').value = button.dataset.productPrice;
+        document.querySelector('#edit-stock').value = button.dataset.productStock;
+        document.querySelector('#edit-minimum-stock').value = button.dataset.productMinimumStock;
+        document.querySelector('#edit-unit').value = button.dataset.productUnit;
+        document.querySelector('#edit-status').value = button.dataset.productActive;
+    }
+
+    document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const editButton = event.target.closest('[data-product-edit]');
+        if (editButton && editDialog instanceof HTMLDialogElement && editForm) {
+            populateProductEdit(editButton);
+            editDialog.showModal();
+            return;
+        }
+
+        const detailButton = event.target.closest('[data-product-show]');
+        if (detailButton && detailDialog instanceof HTMLDialogElement) {
+            document.querySelector('[data-product-detail-name]').textContent = detailButton.dataset.productName;
+            document.querySelector('[data-product-detail-category]').textContent = detailButton.dataset.productCategory || 'Tanpa kategori';
+            document.querySelector('[data-product-detail-price]').textContent = `Rp ${detailButton.dataset.productPrice}`;
+            document.querySelector('[data-product-detail-stock]').textContent = detailButton.dataset.productStock;
+            document.querySelector('[data-product-detail-minimum-stock]').textContent = detailButton.dataset.productMinimumStock;
+            document.querySelector('[data-product-detail-stock-status]').textContent = detailButton.dataset.productStockStatus;
+            document.querySelector('[data-product-detail-status]').textContent = detailButton.dataset.productStatus;
+            document.querySelector('[data-product-detail-description]').textContent = detailButton.dataset.productDescription || 'Tidak ada deskripsi.';
+            document.querySelector('[data-product-detail-created]').textContent = detailButton.dataset.productCreated || '—';
+
+            const photo = document.querySelector('[data-product-detail-photo]');
+            const placeholder = document.querySelector('[data-product-detail-placeholder]');
+            if (detailButton.dataset.productPhoto) {
+                photo.src = detailButton.dataset.productPhoto;
+                photo.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            } else {
+                photo.removeAttribute('src');
+                photo.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+
+            detailDialog.showModal();
+            return;
+        }
+
+        const deleteButton = event.target.closest('[data-product-delete]');
+        if (deleteButton && deleteDialog instanceof HTMLDialogElement && deleteForm) {
+            deleteForm.action = deleteButton.dataset.productUrl;
+            document.querySelector('[data-product-delete-name]').textContent = deleteButton.dataset.productName;
+            deleteDialog.showModal();
+        }
+    });
+
+    if (productPage.dataset.formContext === 'create') {
+        document.querySelector('#product-create-modal')?.showModal();
+    }
+
+    if (productPage.dataset.formContext === 'edit') {
+        const productId = productPage.dataset.productId;
+        const editButton = Array.from(document.querySelectorAll('[data-product-edit]'))
+            .find((button) => button.dataset.productId === productId);
+
+        if (editButton && editDialog instanceof HTMLDialogElement && editForm) {
+            editForm.action = editButton.dataset.productUrl;
+            editDialog.showModal();
+        }
+    }
+}
+
 const passwordToggle = document.querySelector('[data-toggle-password]');
 const passwordInput = document.querySelector('#password');
 

@@ -104,8 +104,8 @@
             </button>
             <ul id="grup-inventaris" class="mt-1 space-y-0.5">
                 <li>
-                    <a href="{{ url('/produk') }}" class="nav-link"
-                        {{ request()->is('produk*') ? 'aria-current=page' : '' }}>
+                    <a href="{{ route('product.index') }}" class="nav-link"
+                        {{ request()->is('product*') ? 'aria-current=page' : '' }}>
                         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="square" aria-hidden="true">
                             <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" />

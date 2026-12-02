@@ -86,32 +86,31 @@ stabil.
 
 ## PHASE 5 --- Product Management
 
--   [ ] Membuat migration products.
--   [ ] Menentukan kode produk unik.
--   [ ] Menentukan nama dan kategori produk.
--   [ ] Menentukan harga jual.
--   [ ] Menentukan harga modal bila digunakan.
--   [ ] Menentukan satuan produk.
--   [ ] Menentukan stok dan stok minimum.
--   [ ] Menentukan status aktif/nonaktif.
--   [ ] Membuat model Product.
--   [ ] Membuat relasi Product dengan Category.
--   [ ] Membuat ProductController.
--   [ ] Membuat ProductService bila diperlukan.
--   [ ] Membuat Form Request untuk validasi produk.
--   [ ] Membuat halaman index produk.
--   [ ] Membuat modal tambah produk.
--   [ ] Membuat modal edit produk.
--   [ ] Membuat modal detail produk.
--   [ ] Membuat pencarian produk.
--   [ ] Membuat filter kategori dan status.
--   [ ] Membuat pagination.
--   [ ] Menambahkan upload foto produk jika diperlukan.
--   [ ] Mencegah produk nonaktif masuk transaksi baru.
--   [ ] Mencegah penghapusan permanen produk yang sudah memiliki histori
+-   [x] Membuat migration products.
+-   [x] Menentukan nama dan kategori produk.
+-   [x] Menentukan harga jual.
+-   [x] Menentukan harga modal bila digunakan.
+-   [x] Menentukan satuan produk.
+-   [x] Menentukan stok dan stok minimum.
+-   [x] Menentukan status aktif/nonaktif.
+-   [x] Membuat model Product.
+-   [x] Membuat relasi Product dengan Category.
+-   [x] Membuat ProductController.
+-   [x] Membuat ProductService bila diperlukan.
+-   [x] Membuat Form Request untuk validasi produk.
+-   [x] Membuat halaman index produk.
+-   [x] Membuat modal tambah produk.
+-   [x] Membuat modal edit produk.
+-   [x] Membuat modal detail produk.
+-   [x] Membuat pencarian produk.
+-   [x] Membuat filter kategori dan status.
+-   [x] Membuat pagination.
+-   [x] Menambahkan upload foto produk jika diperlukan.
+-   [x] Mencegah produk nonaktif masuk transaksi baru.
+-   [x] Mencegah penghapusan permanen produk yang sudah memiliki histori
     penjualan.
--   [ ] Membuat seeder produk contoh.
--   [ ] Menguji CRUD, pencarian, filter, dan validasi.
+-   [x] Membuat seeder produk contoh.
+-   [x] Menguji CRUD, pencarian, filter, dan validasi.
 
 ## PHASE 6 --- Stock Management
 

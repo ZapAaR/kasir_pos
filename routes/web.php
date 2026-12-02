@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,7 +20,9 @@ Route::middleware('auth', 'role:admin,kasir')->group(function () {
 });
 
 Route::middleware('auth', 'role:admin')->group(function () {
-    Route::resource('category', CategoryController::class)->only('index', 'store', 'update', 'show', 'destroy');
+    Route::resource('category', CategoryController::class)->only('index', 'store', 'update', 'show');
+    Route::patch('product/{product}/status', [ProductController::class, 'updateStatus'])->name('product.status');
+    Route::resource('product', ProductController::class)->only('index', 'store', 'update', 'show', 'destroy');
 });
 
 Route::middleware('auth', 'role:kasir')->group(function () {
