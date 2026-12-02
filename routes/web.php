@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,6 +24,10 @@ Route::middleware('auth', 'role:admin')->group(function () {
     Route::resource('category', CategoryController::class)->only('index', 'store', 'update', 'show');
     Route::patch('product/{product}/status', [ProductController::class, 'updateStatus'])->name('product.status');
     Route::resource('product', ProductController::class)->only('index', 'store', 'update', 'show', 'destroy');
+    Route::get('stock', [StockController::class, 'index'])->name('stock.index');
+    Route::post('stock/{product}/in', [StockController::class, 'stockIn'])->name('stock.stockIn');
+    Route::post('stock/{product}/out', [StockController::class, 'stockOut'])->name('stock.stockOut');
+    Route::post('stock/{product}/adjust', [StockController::class, 'adjustStock'])->name('stock.adjustStock');
 });
 
 Route::middleware('auth', 'role:kasir')->group(function () {

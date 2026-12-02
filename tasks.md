@@ -114,25 +114,25 @@ stabil.
 
 ## PHASE 6 --- Stock Management
 
--   [ ] Membuat migration stock_movements.
--   [ ] Menentukan tipe pergerakan stok.
--   [ ] Menentukan jumlah perubahan stok.
--   [ ] Menyimpan stok sebelum dan sesudah perubahan bila diperlukan.
--   [ ] Menyimpan alasan perubahan stok.
--   [ ] Menyimpan user yang melakukan perubahan.
--   [ ] Membuat model StockMovement.
--   [ ] Membuat relasi dengan Product dan User.
--   [ ] Membuat StockController.
--   [ ] Membuat StockService.
--   [ ] Membuat halaman daftar stok.
--   [ ] Membuat fitur stok masuk.
--   [ ] Membuat fitur penyesuaian stok.
--   [ ] Membuat riwayat pergerakan stok.
--   [ ] Membuat filter tanggal dan produk.
--   [ ] Memvalidasi jumlah stok.
--   [ ] Mencegah stok negatif.
--   [ ] Memastikan setiap perubahan stok menghasilkan histori.
--   [ ] Menguji stok masuk, penyesuaian, dan histori.
+-   [x] Membuat migration stock_movements.
+-   [x] Menentukan tipe pergerakan stok.
+-   [x] Menentukan jumlah perubahan stok.
+-   [x] Menyimpan stok sebelum dan sesudah perubahan bila diperlukan.
+-   [x] Menyimpan alasan perubahan stok.
+-   [x] Menyimpan user yang melakukan perubahan.
+-   [x] Membuat model StockMovement.
+-   [x] Membuat relasi dengan Product dan User.
+-   [x] Membuat StockController.
+-   [x] Membuat StockService.
+-   [x] Membuat halaman daftar stok.
+-   [x] Membuat fitur stok masuk.
+-   [x] Membuat fitur penyesuaian stok.
+-   [x] Membuat riwayat pergerakan stok.
+-   [x] Membuat filter tanggal dan produk.
+-   [x] Memvalidasi jumlah stok.
+-   [x] Mencegah stok negatif.
+-   [x] Memastikan setiap perubahan stok menghasilkan histori.
+-   [x] Menguji stok masuk, penyesuaian, dan histori.
 
 ## PHASE 7 --- POS / Cashier
 

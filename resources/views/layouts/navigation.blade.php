@@ -124,23 +124,13 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/stok') }}" class="nav-link"
-                        {{ request()->is('stok') ? 'aria-current=page' : '' }}>
+                    <a href="{{ route('stock.index') }}" class="nav-link"
+                        {{ request()->is('stock') ? 'aria-current=page' : '' }}>
                         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="square" aria-hidden="true">
                             <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />
                         </svg>
                         <span>Stok</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ url('/stok/riwayat') }}" class="nav-link"
-                        {{ request()->is('stok/riwayat*') ? 'aria-current=page' : '' }}>
-                        <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                            <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8M3 3v5h5M12 7v5l3 2" />
-                        </svg>
-                        <span>Riwayat Pergerakan Stok</span>
                     </a>
                 </li>
             </ul>
@@ -229,7 +219,7 @@
                 <p class="truncate text-sm text-ivory/70">{{ auth()->user()->role ?? 'Pemilik toko' }}</p>
             </div>
         </div>
-        <form method="POST" action="{{ route('logout') }}" data-submit-lock 
+        <form method="POST" action="{{ route('logout') }}" data-submit-lock
             onsubmit="this.querySelector('button').disabled = true">
             @csrf
             <button type="submit" data-loading-text="Keluar…"

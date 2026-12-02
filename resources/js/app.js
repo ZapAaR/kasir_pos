@@ -1,4 +1,5 @@
 import './bootstrap';
+import './stock';
 
 const navShell = document.querySelector('[data-nav-shell]');
 const navToggle = document.querySelector('[data-nav-toggle]');
