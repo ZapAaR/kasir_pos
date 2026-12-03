@@ -21,7 +21,7 @@
     </button>
 
     <div class="ml-auto flex items-center">
-        <a href="{{ url('/kasir') }}" class="btn btn-accent">
+        <a href="{{ route('pos.index') }}" class="btn btn-accent">
             <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="square" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />

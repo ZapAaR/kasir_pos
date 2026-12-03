@@ -81,14 +81,6 @@ body {
     transition: transform 150ms ease;
 }
 
-[data-pos-category][aria-pressed='true'] {
-    @apply border-terracotta bg-terracotta text-white shadow-sm shadow-terracotta/20;
-}
-
-[data-pos-category][aria-pressed='false'] {
-    @apply border-[#eee7dc] bg-white text-gray-600 hover:border-terracotta/40 hover:bg-cream;
-}
-
 .stat-card {
     transition: transform 200ms ease, box-shadow 200ms ease;
 }

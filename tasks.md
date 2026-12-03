@@ -145,6 +145,10 @@ stabil.
 -   [x] Membuat interaksi tambah produk ke keranjang.
 -   [x] Membuat interaksi tambah kuantitas.
 -   [x] Membuat interaksi kurangi kuantitas.
+-   [x] Membuat input jumlah produk.
+-   [x] Mendukung input jumlah secara manual.
+-   [x] Mempertahankan fungsi tombol tambah dan kurang.
+-   [x] Memvalidasi jumlah minimal satu dan tidak melebihi stok.
 -   [x] Membuat interaksi hapus item.
 -   [x] Menampilkan subtotal setiap item.
 -   [x] Menampilkan total keranjang.
@@ -155,34 +159,36 @@ stabil.
 
 ## PHASE 8 --- Sales Transaction & Cash Payment
 
--   [ ] Membuat migration sales.
--   [ ] Membuat migration sale_details.
--   [ ] Menentukan nomor transaksi unik.
--   [ ] Menentukan UUID/idempotency key.
--   [ ] Menentukan status transaksi.
--   [ ] Menyimpan snapshot nama produk dan harga.
--   [ ] Membuat model Sales dan SaleDetail.
--   [ ] Membuat relasi transaksi, detail, produk, dan user.
--   [ ] Membuat SalesController.
--   [ ] Membuat SalesService.
--   [ ] Membuat validasi transaksi.
--   [ ] Mengambil ulang harga produk dari database.
--   [ ] Menghitung ulang subtotal dan total di server.
--   [ ] Memeriksa status produk dan ketersediaan stok.
--   [ ] Menyimpan transaksi menggunakan database transaction.
--   [ ] Mengurangi stok dalam transaksi database yang sama.
--   [ ] Menggunakan locking untuk mencegah race condition stok.
--   [ ] Membuat pembayaran cash.
--   [ ] Menghitung uang diterima.
--   [ ] Menghitung kembalian.
--   [ ] Menolak uang diterima yang kurang dari total.
--   [ ] Mencegah submit transaksi berulang.
--   [ ] Menampilkan konfirmasi transaksi berhasil.
--   [ ] Mengosongkan keranjang setelah transaksi berhasil.
--   [ ] Menguji transaksi berhasil.
--   [ ] Menguji stok tidak cukup.
--   [ ] Menguji kegagalan penyimpanan dan rollback.
--   [ ] Menguji dua transaksi yang mengakses stok produk sama.
+-   [x] Membuat migration sales.
+-   [x] Membuat migration sale_details.
+-   [x] Menentukan nomor transaksi unik.
+-   [x] Menentukan UUID/idempotency key.
+-   [x] Menentukan status transaksi.
+-   [x] Menyimpan snapshot nama produk dan harga.
+-   [x] Membuat model Sales dan SaleDetail.
+ke tengah modalnya
+
+-   [x] Membuat relasi transaksi, detail, produk, dan user.
+-   [x] Membuat SalesController.
+-   [x] Membuat SalesService.
+-   [x] Membuat validasi transaksi.
+-   [x] Mengambil ulang harga produk dari database.
+-   [x] Menghitung ulang subtotal dan total di server.
+-   [x] Memeriksa status produk dan ketersediaan stok.
+-   [x] Menyimpan transaksi menggunakan database transaction.
+-   [x] Mengurangi stok dalam transaksi database yang sama.
+-   [x] Menggunakan locking untuk mencegah race condition stok.
+-   [x] Membuat pembayaran cash.
+-   [x] Menghitung uang diterima.
+-   [x] Menghitung kembalian.
+-   [x] Menolak uang diterima yang kurang dari total.
+-   [x] Mencegah submit transaksi berulang.
+-   [x] Menampilkan konfirmasi transaksi berhasil.
+-   [x] Mengosongkan keranjang setelah transaksi berhasil.
+-   [x] Menguji transaksi berhasil.
+-   [x] Menguji stok tidak cukup.
+-   [x] Menguji kegagalan penyimpanan dan rollback.
+-   [x] Menguji dua transaksi yang mengakses stok produk sama.
 
 ## PHASE 9 --- QRIS Static Payment
 
