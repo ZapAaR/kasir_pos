@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Payment;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleDetail;
@@ -22,7 +23,7 @@ class SalesService
         $existingSale = Sale::where('idempotency_key', $idempotencyKey)->first();
 
         if ($existingSale) {
-            return $existingSale->loadMissing(['user', 'details.product']);
+            return $existingSale->loadMissing(['user', 'details.product', 'payment']);
         }
 
         try {
@@ -30,7 +31,7 @@ class SalesService
                 $existingSale = Sale::where('idempotency_key', $idempotencyKey)->first();
 
                 if ($existingSale) {
-                    return $existingSale->loadMissing(['user', 'details.product']);
+                    return $existingSale->loadMissing(['user', 'details.product', 'payment']);
                 }
 
                 if (($data['payment_method'] ?? null) !== 'cash') {
@@ -123,14 +124,20 @@ class SalesService
                     'idempotency_key' => $idempotencyKey,
                     'user_id' => $userId,
                     'subtotal' => $this->fromMinorUnits($subtotal),
-                    'discount' => '0.00',
                     'total' => $this->fromMinorUnits($total),
-                    'paid_amount' => $this->fromMinorUnits($paidAmount),
-                    'change_amount' => $this->fromMinorUnits($changeAmount),
-                    'payment_method' => 'cash',
                     'status' => 'completed',
                     'notes' => $data['notes'] ?? null,
                     'sold_at' => now(),
+                ]);
+
+                Payment::create([
+                    'sale_id' => $sale->id,
+                    'method' => 'cash',
+                    'amount' => $this->fromMinorUnits($total),
+                    'cash_received' => $this->fromMinorUnits($paidAmount),
+                    'change_amount' => $this->fromMinorUnits($changeAmount),
+                    'status' => 'paid',
+                    'paid_at' => now(),
                 ]);
 
                 foreach ($saleItems as $item) {
@@ -173,13 +180,13 @@ class SalesService
                     ]);
                 }
 
-                return $sale->load(['user', 'details.product']);
+                return $sale->load(['user', 'details.product', 'payment']);
             }, 3);
         } catch (QueryException $exception) {
             $existingSale = Sale::where('idempotency_key', $idempotencyKey)->first();
 
             if ($existingSale) {
-                return $existingSale->loadMissing(['user', 'details.product']);
+                return $existingSale->loadMissing(['user', 'details.product', 'payment']);
             }
 
             throw $exception;

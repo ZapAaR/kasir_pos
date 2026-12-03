@@ -23,8 +23,8 @@ class SalesController extends Controller
                 ->with('sale_confirmation', [
                     'invoice_number' => $sale->invoice_number,
                     'total' => $sale->total,
-                    'paid_amount' => $sale->paid_amount,
-                    'change_amount' => $sale->change_amount,
+                    'paid_amount' => $sale->payment->cash_received,
+                    'change_amount' => $sale->payment->change_amount,
                     'idempotency_key' => $sale->idempotency_key,
                 ]);
         } catch (QueryException $e) {

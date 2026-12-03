@@ -190,7 +190,7 @@ ke tengah modalnya
 -   [x] Menguji kegagalan penyimpanan dan rollback.
 -   [x] Menguji dua transaksi yang mengakses stok produk sama.
 
-## PHASE 9 --- QRIS Static Payment
+## PHASE 9 --- QRIS Static Payment (Pengembangan Berikutnya)
 
 -   [ ] Menentukan sumber QRIS merchant yang sah.
 -   [ ] Menentukan cara admin mengelola gambar QRIS.

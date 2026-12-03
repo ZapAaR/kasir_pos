@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Sale extends Model
 {
@@ -13,11 +14,7 @@ class Sale extends Model
         'idempotency_key',
         'user_id',
         'subtotal',
-        'discount',
         'total',
-        'paid_amount',
-        'change_amount',
-        'payment_method',
         'status',
         'notes',
         'sold_at',
@@ -27,10 +24,7 @@ class Sale extends Model
     {
         return [
             'subtotal' => 'decimal:2',
-            'discount' => 'decimal:2',
             'total' => 'decimal:2',
-            'paid_amount' => 'decimal:2',
-            'change_amount' => 'decimal:2',
             'sold_at' => 'datetime',
         ];
     }
@@ -43,5 +37,10 @@ class Sale extends Model
     public function details(): HasMany
     {
         return $this->hasMany(SaleDetail::class);
+    }
+
+    public function payment(): HasOne
+    {
+        return $this->hasOne(Payment::class);
     }
 }
