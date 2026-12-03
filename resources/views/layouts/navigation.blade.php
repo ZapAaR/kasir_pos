@@ -60,8 +60,8 @@
             </button>
             <ul id="grup-transaksi" class="mt-1 space-y-0.5">
                 <li>
-                    <a href="{{ url('/kasir') }}" class="nav-link"
-                        {{ request()->is('kasir*') ? 'aria-current=page' : '' }}>
+                    <a href="{{ route('pos.index') }}" class="nav-link"
+                        {{ request()->is('pos*') ? 'aria-current=page' : '' }}>
                         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="square" aria-hidden="true">
                             <path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6M9 20h.01M17 20h.01" />

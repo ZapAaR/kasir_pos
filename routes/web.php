@@ -18,6 +18,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth', 'role:admin,kasir')->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::view('/pos', 'pos.index')->name('pos.index');
 });
 
 Route::middleware('auth', 'role:admin')->group(function () {

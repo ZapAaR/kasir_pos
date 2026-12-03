@@ -11,5 +11,6 @@
         @include('layouts.navigation')
         @yield('content')
     </div>
+    @stack('scripts')
 </body>
 </html>

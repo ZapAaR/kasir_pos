@@ -136,22 +136,22 @@ stabil.
 
 ## PHASE 7 --- POS / Cashier
 
--   [ ] Membuat halaman kasir.
--   [ ] Membuat tampilan katalog produk.
--   [ ] Menampilkan produk aktif saja.
--   [ ] Membuat pencarian produk.
--   [ ] Membuat filter kategori.
--   [ ] Membuat card produk.
--   [ ] Membuat interaksi tambah produk ke keranjang.
--   [ ] Membuat interaksi tambah kuantitas.
--   [ ] Membuat interaksi kurangi kuantitas.
--   [ ] Membuat interaksi hapus item.
--   [ ] Menampilkan subtotal setiap item.
--   [ ] Menampilkan total keranjang.
--   [ ] Memvalidasi stok pada tampilan.
--   [ ] Menyediakan ringkasan sebelum pembayaran.
--   [ ] Membuat tampilan responsif untuk HP dan tablet.
--   [ ] Menguji interaksi keranjang pada mouse dan layar sentuh.
+-   [x] Membuat halaman kasir.
+-   [x] Membuat tampilan katalog produk.
+-   [x] Menampilkan produk aktif saja.
+-   [x] Membuat pencarian produk.
+-   [x] Membuat filter kategori.
+-   [x] Membuat card produk.
+-   [x] Membuat interaksi tambah produk ke keranjang.
+-   [x] Membuat interaksi tambah kuantitas.
+-   [x] Membuat interaksi kurangi kuantitas.
+-   [x] Membuat interaksi hapus item.
+-   [x] Menampilkan subtotal setiap item.
+-   [x] Menampilkan total keranjang.
+-   [x] Memvalidasi stok pada tampilan.
+-   [x] Menyediakan ringkasan sebelum pembayaran.
+-   [x] Membuat tampilan responsif untuk HP dan tablet.
+-   [x] Menguji interaksi keranjang pada mouse dan layar sentuh.
 
 ## PHASE 8 --- Sales Transaction & Cash Payment
 
