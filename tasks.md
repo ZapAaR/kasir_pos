@@ -228,42 +228,40 @@ ke tengah modalnya
 -   [x] Mengembalikan stok tepat satu kali saat pembatalan.
 -   [x] Menguji histori, detail, dan pembatalan.
 
-## PHASE 11 --- Expense Management
+## PHASE 11 --- Expense Management (Pengembangan Berikutnya)
 
--   [ ] Membuat migration expense_categories.
--   [ ] Membuat migration expenses.
+-   [x] Membuat migration expense_categories.
+-   [x] Membuat migration expenses.
 -   [ ] Menentukan kategori pengeluaran.
 -   [ ] Menentukan nominal, tanggal, deskripsi, dan user pencatat.
--   [ ] Membuat model ExpenseCategory.
--   [ ] Membuat model Expense.
+-   [x] Membuat model ExpenseCategory.
+-   [x] Membuat model Expense.
 -   [ ] Membuat relasi kategori dan user.
--   [ ] Membuat ExpenseController.
+-   [x] Membuat ExpenseController.
 -   [ ] Membuat ExpenseService bila diperlukan.
--   [ ] Membuat halaman index pengeluaran.
+-   [x] Membuat halaman index pengeluaran.
 -   [ ] Membuat modal tambah pengeluaran.
 -   [ ] Membuat modal edit pengeluaran.
 -   [ ] Membuat detail pengeluaran.
--   [ ] Membuat filter tanggal.
--   [ ] Membuat filter kategori.
--   [ ] Menampilkan total pengeluaran.
+-   [x] Membuat filter tanggal.
+-   [x] Membuat filter kategori.
+-   [x] Menampilkan total pengeluaran.
 -   [ ] Membatasi akses sesuai role.
--   [ ] Menguji CRUD dan perhitungan total pengeluaran.
+-   [x] Menguji CRUD dan perhitungan total pengeluaran.
 
 ## PHASE 12 --- Reports & Best-Selling Products
 
--   [ ] Menentukan definisi omzet.
--   [ ] Menentukan status transaksi yang dihitung dalam laporan.
--   [ ] Membuat laporan penjualan harian.
--   [ ] Membuat laporan berdasarkan rentang tanggal.
--   [ ] Membuat ringkasan metode pembayaran.
--   [ ] Membuat laporan produk terlaris berdasarkan kuantitas.
--   [ ] Membuat laporan pengeluaran.
--   [ ] Menampilkan ringkasan omzet dan pengeluaran secara terpisah.
--   [ ] Menampilkan estimasi laba kotor hanya jika data harga modal
-    tersedia.
--   [ ] Membuat filter tanggal.
--   [ ] Membuat query agregasi yang efisien.
--   [ ] Menguji hasil laporan dengan data transaksi contoh.
+- [x] Menentukan definisi omzet.
+- [x] Menentukan status transaksi yang dihitung dalam laporan.
+- [x] Membuat laporan penjualan berdasarkan rentang tanggal.
+- [x] Menampilkan ringkasan metode pembayaran pada laporan penjualan.
+- [x] Membuat laporan produk terlaris berdasarkan kuantitas.
+- [x] Mengambil data pengeluaran dari Expense Management.
+- [x] Menampilkan ringkasan omzet dan total pengeluaran secara terpisah.
+- [x] Menampilkan estimasi laba kotor hanya jika data harga modal tersedia.
+- [x] Membuat filter rentang tanggal yang dapat digunakan pada laporan.
+- [x] Membuat query agregasi yang efisien.
+- [x] Menguji hasil laporan dengan data transaksi contoh.
 
 ## PHASE 13 --- Excel Export
 

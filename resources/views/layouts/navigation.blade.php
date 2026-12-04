@@ -148,7 +148,7 @@
             </button>
             <ul id="grup-laporan" class="mt-1 space-y-0.5">
                 <li>
-                    <a href="{{ url('/laporan/penjualan') }}" class="nav-link"
+                    <a href="{{ route('reports.sales') }}" class="nav-link"
                         {{ request()->is('laporan/penjualan*') ? 'aria-current=page' : '' }}>
                         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="square" aria-hidden="true">
@@ -158,7 +158,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/laporan/keuangan') }}" class="nav-link"
+                    <a href="{{ route('reports.finance') }}" class="nav-link"
                         {{ request()->is('laporan/keuangan*') ? 'aria-current=page' : '' }}>
                         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="square" aria-hidden="true">
@@ -166,6 +166,16 @@
                                 d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7V6a2 2 0 0 1 2-2h12M16 13.5h.01" />
                         </svg>
                         <span>Keuangan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('expense.index') }}" class="nav-link"
+                        {{ request()->is('pengeluaran*') ? 'aria-current=page' : '' }}>
+                        <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                            <path d="M4 7h16v12H4zM4 7l8-4 8 4M8 12h8" />
+                        </svg>
+                        <span>Pengeluaran</span>
                     </a>
                 </li>
             </ul>

@@ -6,6 +6,8 @@ use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\SalesController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ExpenseController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,6 +37,12 @@ Route::middleware('auth', 'role:admin')->group(function () {
     Route::post('stock/{product}/in', [StockController::class, 'stockIn'])->name('stock.stockIn');
     Route::post('stock/{product}/out', [StockController::class, 'stockOut'])->name('stock.stockOut');
     Route::post('stock/{product}/adjust', [StockController::class, 'adjustStock'])->name('stock.adjustStock');
+    Route::get('/laporan/penjualan', [ReportController::class, 'sales'])->name('reports.sales');
+    Route::get('/laporan/keuangan', [ReportController::class, 'finance'])->name('reports.finance');
+    Route::get('/pengeluaran', [ExpenseController::class, 'index'])->name('expense.index');
+    Route::post('/pengeluaran', [ExpenseController::class, 'store'])->name('expense.store');
+    Route::patch('/pengeluaran/{expense}', [ExpenseController::class, 'update'])->name('expense.update');
+    Route::delete('/pengeluaran/{expense}', [ExpenseController::class, 'destroy'])->name('expense.destroy');
 });
 
 Route::middleware('auth', 'role:kasir')->group(function () {
