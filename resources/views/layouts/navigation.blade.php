@@ -70,8 +70,8 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url('/transaksi') }}" class="nav-link"
-                        {{ request()->is('transaksi') ? 'aria-current=page' : '' }}>
+                    <a href="{{ route('history.index') }}" class="nav-link"
+                        {{ request()->is('history*') ? 'aria-current=page' : '' }}>
                         <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="square" aria-hidden="true">
                             <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />

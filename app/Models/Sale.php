@@ -13,9 +13,12 @@ class Sale extends Model
         'invoice_number',
         'idempotency_key',
         'user_id',
+        'cancelled_by',
         'subtotal',
         'total',
         'status',
+        'cancelled_at',
+        'cancellation_reason',
         'notes',
         'sold_at',
     ];
@@ -25,6 +28,7 @@ class Sale extends Model
         return [
             'subtotal' => 'decimal:2',
             'total' => 'decimal:2',
+            'cancelled_at' => 'datetime',
             'sold_at' => 'datetime',
         ];
     }
@@ -32,6 +36,11 @@ class Sale extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function canceller(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'cancelled_by');
     }
 
     public function details(): HasMany

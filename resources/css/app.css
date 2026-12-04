@@ -81,6 +81,24 @@ body {
     transition: transform 150ms ease;
 }
 
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    .receipt-print[data-printing='true'],
+    .receipt-print[data-printing='true'] * {
+        visibility: visible !important;
+    }
+
+    .receipt-print[data-printing='true'] {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        border: 0;
+    }
+}
+
 .stat-card {
     transition: transform 200ms ease, box-shadow 200ms ease;
 }

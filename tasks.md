@@ -210,23 +210,23 @@ ke tengah modalnya
 
 ## PHASE 10 --- Sales History & Receipt View
 
--   [ ] Membuat halaman riwayat penjualan.
--   [ ] Membuat pencarian nomor transaksi.
--   [ ] Membuat filter tanggal.
--   [ ] Membuat filter metode pembayaran.
--   [ ] Membuat filter status transaksi.
--   [ ] Membuat pagination.
--   [ ] Membuat tampilan detail transaksi.
--   [ ] Menampilkan item, kuantitas, harga, dan total.
--   [ ] Menampilkan metode dan status pembayaran.
--   [ ] Membuat tampilan bukti transaksi.
--   [ ] Menyediakan fungsi print browser sebagai opsi.
--   [ ] Membatasi akses detail transaksi berdasarkan role.
--   [ ] Membuat prosedur pembatalan transaksi oleh admin.
--   [ ] Meminta alasan pembatalan.
--   [ ] Mencatat pelaku dan waktu pembatalan.
--   [ ] Mengembalikan stok tepat satu kali saat pembatalan.
--   [ ] Menguji histori, detail, dan pembatalan.
+-   [x] Membuat halaman riwayat penjualan.
+-   [x] Membuat pencarian nomor transaksi.
+-   [x] Membuat filter tanggal.
+-   [x] Membuat filter metode pembayaran.
+-   [x] Membuat filter status transaksi.
+-   [x] Membuat pagination.
+-   [x] Membuat tampilan detail transaksi.
+-   [x] Menampilkan item, kuantitas, harga, dan total.
+-   [x] Menampilkan metode dan status pembayaran.
+-   [x] Membuat tampilan bukti transaksi.
+-   [x] Menyediakan fungsi print browser sebagai opsi.
+-   [x] Membatasi akses detail transaksi berdasarkan role.
+-   [x] Membuat prosedur pembatalan transaksi oleh admin.
+-   [x] Meminta alasan pembatalan.
+-   [x] Mencatat pelaku dan waktu pembatalan.
+-   [x] Mengembalikan stok tepat satu kali saat pembatalan.
+-   [x] Menguji histori, detail, dan pembatalan.
 
 ## PHASE 11 --- Expense Management
 

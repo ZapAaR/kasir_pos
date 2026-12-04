@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleDetail;
 use App\Models\StockMovement;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +17,7 @@ use Illuminate\Validation\ValidationException;
 class SalesService
 {
     private const MAX_AMOUNT_MINOR_UNITS = 999999999999;
+    private const MAX_STOCK = 4294967295;
 
     public function store(array $data): Sale
     {
@@ -191,6 +193,130 @@ class SalesService
 
             throw $exception;
         }
+    }
+
+    public function cancel(Sale $sale, string $reason): Sale
+    {
+        $userId = Auth::id();
+
+        if ($userId === null) {
+            throw new AuthorizationException();
+        }
+
+        return DB::transaction(function () use ($sale, $reason, $userId) {
+            $lockedSale = Sale::query()
+                ->whereKey($sale->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedSale->status === 'cancelled') {
+                return $lockedSale->loadMissing(['user', 'canceller', 'details.product', 'payment']);
+            }
+
+            if ($lockedSale->status !== 'completed') {
+                throw ValidationException::withMessages([
+                    'sale' => 'Hanya transaksi selesai yang dapat dibatalkan.',
+                ]);
+            }
+
+            $cancelledAt = now();
+            $updated = Sale::query()
+                ->whereKey($lockedSale->getKey())
+                ->where('status', 'completed')
+                ->update([
+                    'status' => 'cancelled',
+                    'cancelled_by' => $userId,
+                    'cancelled_at' => $cancelledAt,
+                    'cancellation_reason' => $reason,
+                    'updated_at' => $cancelledAt,
+                ]);
+
+            if ($updated !== 1) {
+                $lockedSale->refresh();
+
+                if ($lockedSale->status === 'cancelled') {
+                    return $lockedSale->loadMissing(['user', 'canceller', 'details.product', 'payment']);
+                }
+
+                throw ValidationException::withMessages([
+                    'sale' => 'Status transaksi berubah; muat ulang halaman dan coba kembali.',
+                ]);
+            }
+
+            $details = SaleDetail::query()
+                ->where('sale_id', $lockedSale->id)
+                ->get();
+
+            if ($details->isEmpty()) {
+                throw ValidationException::withMessages([
+                    'sale' => 'Detail transaksi tidak ditemukan; pembatalan tidak dapat diproses.',
+                ]);
+            }
+
+            $productIds = $details
+                ->pluck('product_id')
+                ->unique()
+                ->sort()
+                ->values();
+
+            $products = Product::query()
+                ->whereIn('id', $productIds)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            if ($products->count() !== $productIds->count()) {
+                throw ValidationException::withMessages([
+                    'sale' => 'Produk transaksi tidak ditemukan; pembatalan tidak dapat diproses.',
+                ]);
+            }
+
+            foreach ($details as $detail) {
+                $product = $products->get((int) $detail->product_id);
+                $stockBefore = (int) $product->stock;
+                $quantity = (int) $detail->quantity;
+
+                if ($stockBefore > self::MAX_STOCK - $quantity) {
+                    throw ValidationException::withMessages([
+                        'sale' => "Stok {$product->name} melebihi batas setelah pembatalan.",
+                    ]);
+                }
+
+                $stockUpdated = Product::query()
+                    ->whereKey($product->id)
+                    ->increment('stock', $quantity);
+
+                if ($stockUpdated !== 1) {
+                    throw ValidationException::withMessages([
+                        'sale' => "Stok {$product->name} gagal dikembalikan.",
+                    ]);
+                }
+
+                StockMovement::create([
+                    'product_id' => $product->id,
+                    'type' => 'sale_cancel',
+                    'quantity' => $quantity,
+                    'stock_before' => $stockBefore,
+                    'stock_after' => $stockBefore + $quantity,
+                    'description' => 'Pembatalan transaksi ' . $lockedSale->invoice_number,
+                    'reference_type' => Sale::class,
+                    'reference_id' => $lockedSale->id,
+                    'user_id' => $userId,
+                ]);
+            }
+
+            Payment::query()
+                ->where('sale_id', $lockedSale->id)
+                ->where('status', 'paid')
+                ->update([
+                    'status' => 'cancelled',
+                    'updated_at' => $cancelledAt,
+                ]);
+
+            return $lockedSale->refresh()
+                ->load(['user', 'canceller', 'details.product', 'payment']);
+        }, 3);
     }
 
     private function toMinorUnits(mixed $value, string $field): int

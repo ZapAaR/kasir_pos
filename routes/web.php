@@ -22,9 +22,12 @@ Route::middleware('auth', 'role:admin,kasir')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/pos', [PosController::class, 'index'])->name('pos.index');
     Route::post('/sales', [SalesController::class, 'store'])->name('sales.store');
+    Route::get('/history/export', [SalesController::class, 'export'])->name('history.export');
+    Route::get('/history', [SalesController::class, 'index'])->name('history.index');
 });
 
 Route::middleware('auth', 'role:admin')->group(function () {
+    Route::patch('/history/{sale}/cancel', [SalesController::class, 'cancel'])->name('history.cancel');
     Route::resource('category', CategoryController::class)->only('index', 'store', 'update', 'show');
     Route::patch('product/{product}/status', [ProductController::class, 'updateStatus'])->name('product.status');
     Route::resource('product', ProductController::class)->only('index', 'store', 'update', 'show', 'destroy');

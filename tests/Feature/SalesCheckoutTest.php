@@ -7,11 +7,16 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Tests\TestCase;
+use Tests\DatabaseTestCase;
 
-class SalesCheckoutTest extends TestCase
+class SalesCheckoutTest extends DatabaseTestCase
 {
     use RefreshDatabase;
+
+    protected function beforeRefreshingDatabase()
+    {
+        $this->configureSqliteFulltextSupport();
+    }
 
     public function test_it_persists_cash_received_and_change_and_shows_them_in_confirmation(): void
     {

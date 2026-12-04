@@ -1,4 +1,5 @@
 import './bootstrap';
+import './history';
 import './stock';
 
 const navShell = document.querySelector('[data-nav-shell]');
